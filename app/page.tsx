@@ -6,6 +6,7 @@ import { ServiceTicker } from '@/components/brand/ServiceTicker';
 import { Casos } from '@/components/brand/Casos';
 import { Services } from '@/components/brand/Services';
 import { Partner } from '@/components/brand/Partner';
+import { PullQuoteBand } from '@/components/brand/PullQuoteBand';
 import { Process } from '@/components/brand/Process';
 import { Why } from '@/components/brand/Why';
 import { Faq } from '@/components/brand/Faq';
@@ -32,6 +33,9 @@ export default function Page() {
         </SectionReveal>
         <SectionReveal>
           <Casos />
+        </SectionReveal>
+        <SectionReveal>
+          <PullQuoteBand />
         </SectionReveal>
         <SectionReveal>
           <Partner />
