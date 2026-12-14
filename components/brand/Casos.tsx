@@ -15,6 +15,9 @@ import { AnimatedMark } from './AnimatedMark';
 //   distribuidor nacional, no el fabricante alemán.
 // · Las métricas salen de reportes reales. No redondear hacia arriba.
 
+// chart = dos barras verticales lado a lado (antes gris, ahora amarillo brand).
+// mejora 'down' = reducción buena (CPA, costo); 'up' = incremento bueno (ROI,
+// canales, actividad). Valores relativos entre sí, no absolutos.
 const CASOS = [
   {
     cliente: 'Vinte',
@@ -25,6 +28,7 @@ const CASOS = [
     metrica: '$81 → $66',
     metricaPie: 'Costo por conversión en Google tras reestructurar por intención de búsqueda — con más volumen, no menos.',
     nota: 'engagement 2024-2026',
+    chart: { antes: 81, ahora: 66, mejora: 'down' as const },
   },
   {
     cliente: 'Praktiko.mx',
@@ -35,6 +39,7 @@ const CASOS = [
     metrica: '1.87× → 3.22×',
     metricaPie: 'ROI de campaña y costo por pedido 23% más bajo, en una semana y gastando 55% más.',
     nota: null,
+    chart: { antes: 1.87, ahora: 3.22, mejora: 'up' as const },
   },
   {
     cliente: 'Panatta',
@@ -45,6 +50,8 @@ const CASOS = [
     metrica: '30 días',
     metricaPie: 'Un canal de Google que llevaba un mes sin mostrar un solo anuncio, entregando desde la primera semana con 9.77% de CTR.',
     nota: null,
+    // antes: canal sin entregar (0), ahora: CTR 9.77% desde sem 1
+    chart: { antes: 0, ahora: 9.77, mejora: 'up' as const },
   },
   {
     cliente: 'Continental Moto',
@@ -55,8 +62,53 @@ const CASOS = [
     metrica: '0 → 3 canales',
     metricaPie: 'De cero presencia digital a sitio propio, catálogo completo y tres canales listos para vender, en menos de 90 días.',
     nota: 'vía su distribuidor nacional en México',
+    chart: { antes: 0, ahora: 3, mejora: 'up' as const },
   },
 ];
+
+function MiniChart({
+  antes,
+  ahora,
+  mejora,
+}: {
+  antes: number;
+  ahora: number;
+  mejora: 'up' | 'down';
+}) {
+  const maxVal = Math.max(antes, ahora) || 1;
+  // Mínimo 12% para que una barra en 0 siga siendo visible como línea base.
+  const antesPct = Math.max((antes / maxVal) * 100, 12);
+  const ahoraPct = Math.max((ahora / maxVal) * 100, 12);
+  // mejora 'down': la victoria es cuando ahora < antes → pinta ahora en brand.
+  // mejora 'up': la victoria es cuando ahora > antes → pinta ahora en brand.
+  // En ambos casos "ahora" lleva el brand y "antes" el gris.
+  return (
+    <div
+      aria-hidden="true"
+      className="flex items-end gap-[6px]"
+      style={{ height: 56 }}
+    >
+      <div
+        style={{
+          width: 18,
+          height: `${antesPct}%`,
+          backgroundColor: 'var(--texto-4)',
+          borderRadius: '2px 2px 0 0',
+          transition: 'height 500ms cubic-bezier(0.22, 1, 0.36, 1)',
+        }}
+      />
+      <div
+        style={{
+          width: 18,
+          height: `${ahoraPct}%`,
+          backgroundColor: 'var(--brand)',
+          borderRadius: '2px 2px 0 0',
+          transition: 'height 500ms cubic-bezier(0.22, 1, 0.36, 1) 120ms',
+        }}
+      />
+    </div>
+  );
+}
 
 export function Casos() {
   return (
@@ -105,11 +157,14 @@ export function Casos() {
               </div>
 
               <div className="mt-auto border-t border-borde pt-6">
-                <div
-                  className="font-display font-bold leading-none"
-                  style={{ fontSize: 'clamp(2rem, 4vw, 2.75rem)', letterSpacing: '-0.035em' }}
-                >
-                  {c.metrica}
+                <div className="flex items-end justify-between gap-4">
+                  <div
+                    className="font-display font-bold leading-none"
+                    style={{ fontSize: 'clamp(2rem, 4vw, 2.75rem)', letterSpacing: '-0.035em' }}
+                  >
+                    {c.metrica}
+                  </div>
+                  <MiniChart {...c.chart} />
                 </div>
                 <p className="mt-3 text-texto-3" style={{ fontSize: '0.9375rem', lineHeight: 1.55 }}>
                   {c.metricaPie}
