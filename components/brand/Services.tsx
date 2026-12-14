@@ -1,4 +1,5 @@
 import { SectionHead } from './SectionHead';
+import { FunnelFlow } from './FunnelFlow';
 
 // Servicios — 4 cards organizados por etapa del funnel:
 // Atracción → Conversión → Fidelización → Inteligencia + IA.
@@ -84,6 +85,7 @@ export function Services() {
             </>
           }
         />
+        <FunnelFlow />
         <div className="grid grid-cols-1 gap-[18px] lg:grid-cols-2">
           {SERVICES.map((s) => (
             <ServiceCard key={s.code} service={s} />
