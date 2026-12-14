@@ -9,21 +9,22 @@ import { AnimatedMark } from './AnimatedMark';
 // sección (va en el H2), igual que en Partner.
 //
 // REGLAS DE CONTENIDO — no tocar sin revisar:
-// · La desarrolladora de vivienda NUNCA se nombra, ni sus desarrollos.
+// · Vinte se nombra solo porque hay autorización escrita vigente; la nota de
+//   "engagement 2024-2026" es obligatoria para no sugerir relación activa.
 // · Continental Moto lleva SIEMPRE la nota de distribuidor: el cliente es el
 //   distribuidor nacional, no el fabricante alemán.
 // · Las métricas salen de reportes reales. No redondear hacia arriba.
 
 const CASOS = [
   {
-    cliente: 'Desarrolladora de vivienda',
-    sector: 'Vivienda · México',
+    cliente: 'Vinte',
+    sector: 'Vivienda institucional · México',
     servicio: 'Performance',
     reto: 'Generar leads calificados para varios desarrollos a la vez, en un mercado donde todos le hablan al mismo comprador.',
     hicimos: 'Meta y Google Ads por desarrollo, captación por formulario y WhatsApp, reporte semanal y tablero de diagnóstico que se actualiza a diario.',
     metrica: '$81 → $66',
     metricaPie: 'Costo por conversión en Google tras reestructurar por intención de búsqueda — con más volumen, no menos.',
-    nota: null,
+    nota: 'engagement 2024-2026',
   },
   {
     cliente: 'Praktiko.mx',
