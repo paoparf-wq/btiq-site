@@ -1,9 +1,11 @@
 import Image from 'next/image';
 import { AnimatedMark } from './AnimatedMark';
 
-// Partnership Tiendanube. Grid 2 cols: izquierda label+H2+bullets, derecha
-// placa clara con el logo oficial (fondo claro porque el logo es azul sobre
-// blanco). Marcador amarillo animado en "30 días".
+// Partnership Tiendanube + red extendida. Arriba: grid 2 cols con Tiendanube
+// como partner CERTIFICADO (logo oficial, placa). Abajo: sub-bloque "Nuestra
+// red" con edrone (wordmark tipográfico porque no hay asset público) y
+// Zipnova (SVG oficial descargado de su CDN). Cuando edrone mande su logo
+// oficial, sustituir el wordmark por <Image>.
 
 const CAPABILITIES = [
   { title: 'Setup completo', detail: 'Tema · productos · pagos · envíos' },
@@ -78,6 +80,84 @@ export function Partner() {
                 Verificado 2026
               </span>
             </div>
+          </div>
+        </div>
+
+        {/* Sub-bloque: Nuestra red (edrone + Zipnova) */}
+        <div className="mt-[clamp(56px,7vw,96px)] border-t border-borde pt-[clamp(40px,5vw,64px)]">
+          <div className="mono-label">Nuestra red</div>
+          <h3
+            className="mt-5 mb-[14px] font-serif"
+            style={{
+              fontSize: 'clamp(1.75rem, 3vw, 2.5rem)',
+              fontWeight: 700,
+              letterSpacing: '-0.02em',
+              lineHeight: 1.1,
+            }}
+          >
+            Integraciones que escalan contigo.
+          </h3>
+          <p className="text-body-l text-texto-2" style={{ maxWidth: '62ch' }}>
+            Alianzas comerciales activas para completar el stack e-commerce —
+            CRM, automatización y logística. Las integramos nosotros porque
+            las conocemos y las sabemos operar.
+          </p>
+
+          <div className="mt-[clamp(28px,4vw,44px)] grid grid-cols-1 gap-[clamp(14px,2vw,22px)] md:grid-cols-2">
+            {/* edrone — placa clara + wordmark tipográfico */}
+            <article className="flex flex-col overflow-hidden rounded-[12px] border border-borde bg-surface-1">
+              <div
+                className="grid place-items-center px-[clamp(20px,3vw,32px)]"
+                style={{ background: '#f4f5f0', minHeight: 140 }}
+              >
+                <span
+                  className="font-serif"
+                  style={{
+                    fontSize: 'clamp(2.25rem, 4vw, 3rem)',
+                    fontWeight: 800,
+                    letterSpacing: '-0.035em',
+                    lineHeight: 1,
+                    color: '#0d0e0c',
+                  }}
+                >
+                  edrone
+                </span>
+              </div>
+              <div className="flex flex-col p-[clamp(20px,2.6vw,28px)]">
+                <div className="mono-label">CRM & Marketing Automation</div>
+                <p className="mt-3 text-texto-3" style={{ fontSize: '1.0625rem', lineHeight: 1.55 }}>
+                  Automatización de email, workflows y segmentación por
+                  comportamiento. Lo usamos para que la base de clientes genere
+                  ingreso recurrente, no solo tráfico nuevo.
+                </p>
+              </div>
+            </article>
+
+            {/* Zipnova — placa clara + SVG oficial (el texto del logo es #172937, requiere fondo claro) */}
+            <article className="flex flex-col overflow-hidden rounded-[12px] border border-borde bg-surface-1">
+              <div
+                className="grid place-items-center px-[clamp(20px,3vw,32px)]"
+                style={{ background: '#f4f5f0', minHeight: 140 }}
+              >
+                {/* SVG local servido directo, no next/image, para evitar dangerouslyAllowSVG */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/zipnova.svg"
+                  alt="Zipnova"
+                  width={240}
+                  height={38}
+                  style={{ maxWidth: 240, height: 'auto' }}
+                />
+              </div>
+              <div className="flex flex-col p-[clamp(20px,2.6vw,28px)]">
+                <div className="mono-label">Logística & envíos</div>
+                <p className="mt-3 text-texto-3" style={{ fontSize: '1.0625rem', lineHeight: 1.55 }}>
+                  Tecnología logística para centralizar paqueterías, automatizar
+                  guías y monitorear la operación. Lo integramos cuando el cuello
+                  de botella es el fulfillment, no el marketing.
+                </p>
+              </div>
+            </article>
           </div>
         </div>
       </div>
