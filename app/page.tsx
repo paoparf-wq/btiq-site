@@ -2,6 +2,7 @@ import { Nav } from '@/components/brand/Nav';
 import { Footer } from '@/components/brand/Footer';
 import { Hero } from '@/components/brand/Hero';
 import { Logos } from '@/components/brand/Logos';
+import { ServiceTicker } from '@/components/brand/ServiceTicker';
 import { Casos } from '@/components/brand/Casos';
 import { Services } from '@/components/brand/Services';
 import { Partner } from '@/components/brand/Partner';
@@ -25,6 +26,7 @@ export default function Page() {
         <SectionReveal>
           <Logos />
         </SectionReveal>
+        <ServiceTicker />
         <SectionReveal>
           <Services />
         </SectionReveal>
