@@ -143,47 +143,49 @@ export function ServiceDetailPage({ servicio: s }: { servicio: ServicioDetalle }
       </section>
 
       {/* Caso destacado */}
-      <section className="border-t border-borde py-[clamp(56px,8vw,96px)]">
-        <div className="mx-auto max-w-site px-gut">
-          <div className="mono-label">Caso destacado</div>
-          <article className="mt-6 rounded-[14px] border border-borde bg-surface-1 p-[clamp(28px,4vw,48px)]">
-            <div className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-texto-4">
-              {s.casoDestacado.sector}
-            </div>
-            <h3
-              className="mt-3 font-serif"
-              style={{
-                fontSize: 'clamp(1.5rem, 2.5vw, 2rem)',
-                fontWeight: 700,
-                letterSpacing: '-0.02em',
-              }}
-            >
-              {s.casoDestacado.cliente}
-            </h3>
-            <div
-              className="mt-6 font-display font-bold leading-none"
-              style={{
-                fontSize: 'clamp(2.25rem, 5vw, 3.5rem)',
-                letterSpacing: '-0.035em',
-              }}
-            >
-              {s.casoDestacado.metrica}
-            </div>
-            <p
-              className="mt-4 text-texto-2"
-              style={{ fontSize: '1.0625rem', lineHeight: 1.55, maxWidth: '62ch' }}
-            >
-              {s.casoDestacado.descripcion}
-            </p>
-            <Link
-              href="/#casos"
-              className="mt-6 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-texto-3 transition-colors hover:text-brand"
-            >
-              Ver más casos <span aria-hidden="true">→</span>
-            </Link>
-          </article>
-        </div>
-      </section>
+      {s.casoDestacado && (
+        <section className="border-t border-borde py-[clamp(56px,8vw,96px)]">
+          <div className="mx-auto max-w-site px-gut">
+            <div className="mono-label">Caso destacado</div>
+            <article className="mt-6 rounded-[14px] border border-borde bg-surface-1 p-[clamp(28px,4vw,48px)]">
+              <div className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-texto-4">
+                {s.casoDestacado.sector}
+              </div>
+              <h3
+                className="mt-3 font-serif"
+                style={{
+                  fontSize: 'clamp(1.5rem, 2.5vw, 2rem)',
+                  fontWeight: 700,
+                  letterSpacing: '-0.02em',
+                }}
+              >
+                {s.casoDestacado.cliente}
+              </h3>
+              <div
+                className="mt-6 font-display font-bold leading-none"
+                style={{
+                  fontSize: 'clamp(2.25rem, 5vw, 3.5rem)',
+                  letterSpacing: '-0.035em',
+                }}
+              >
+                {s.casoDestacado.metrica}
+              </div>
+              <p
+                className="mt-4 text-texto-2"
+                style={{ fontSize: '1.0625rem', lineHeight: 1.55, maxWidth: '62ch' }}
+              >
+                {s.casoDestacado.descripcion}
+              </p>
+              <Link
+                href="/#casos"
+                className="mt-6 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-texto-3 transition-colors hover:text-brand"
+              >
+                Ver más casos <span aria-hidden="true">→</span>
+              </Link>
+            </article>
+          </div>
+        </section>
+      )}
 
       {/* FAQs */}
       <section className="border-t border-borde py-[clamp(56px,8vw,96px)]">

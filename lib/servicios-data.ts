@@ -13,7 +13,8 @@ export type ServicioDetalle = {
   intro: string;
   incluye: Array<{ nombre: string; detalle: string }>;
   paraQuien: string[];
-  casoDestacado: {
+  // Opcional: sin caso, la página omite la sección.
+  casoDestacado?: {
     cliente: string;
     sector: string;
     metrica: string;
@@ -84,12 +85,6 @@ export const SERVICIOS: ServicioDetalle[] = [
       'Negocio mayorista o B2B que quiere abrir canal digital directo sin desarmar lo offline',
       'Operación que vende en 2-4 marketplaces sin saber cuál es realmente rentable',
     ],
-    casoDestacado: {
-      cliente: 'Praktiko.mx',
-      sector: 'E-commerce multicanal',
-      metrica: '1.87× → 3.22×',
-      descripcion: 'ROI de campaña 72% arriba, con costo por pedido 23% más bajo, en una semana y gastando 55% más — tras auditoría de rentabilidad producto por producto y canal por canal.',
-    },
     faqs: [
       {
         q: '¿En cuánto tiempo lanzamos una Tiendanube desde cero?',

@@ -51,7 +51,6 @@ Hablas directo con quien decide, no con un ejecutivo de cuenta. Sin juniors apre
 ## Casos de éxito publicados
 
 - **Vinte** (vivienda institucional, engagement 2024-2026): CPA Google bajó de $81 a $66 tras reestructurar campañas por intención de búsqueda, con más volumen.
-- **Praktiko.mx** (e-commerce multicanal): ROI subió de 1.87× a 3.22× en una semana, gastando 55% más y con costo por pedido 23% menor.
 - **Panatta** (alimentos B2B): canal de Google que llevaba un mes sin mostrar un solo anuncio, entregando desde la primera semana con 9.77% de CTR.
 - **Continental Moto** (refacciones moto, vía su distribuidor nacional): de cero presencia digital a sitio propio, catálogo digital de 43 medidas y 3 canales de venta activos en menos de 90 días.
 

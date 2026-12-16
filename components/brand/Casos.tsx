@@ -4,8 +4,9 @@ import { events } from '@/lib/analytics';
 import { SectionHead } from './SectionHead';
 import { AnimatedMark } from './AnimatedMark';
 
-// Casos de cliente. Grid de 4 tarjetas: cliente + sector, reto, qué hicimos,
-// y el resultado con la métrica en display. Un solo marcador amarillo en la
+// Casos de cliente. Grid de tarjetas: cliente + sector, reto, qué hicimos,
+// y el resultado con la métrica en display. Si el total es impar, la última
+// ocupa las dos columnas. Un solo marcador amarillo en la
 // sección (va en el H2), igual que en Partner.
 //
 // REGLAS DE CONTENIDO — no tocar sin revisar:
@@ -29,17 +30,6 @@ const CASOS = [
     metricaPie: 'Costo por conversión en Google tras reestructurar por intención de búsqueda — con más volumen, no menos.',
     nota: 'engagement 2024-2026',
     chart: { antes: 81, ahora: 66, mejora: 'down' as const },
-  },
-  {
-    cliente: 'Praktiko.mx',
-    sector: 'E-commerce multicanal',
-    servicio: 'Marketplaces',
-    reto: 'Vender en cuatro marketplaces al mismo tiempo sin que las comisiones y el envío se comieran el margen.',
-    hicimos: 'Auditoría de rentabilidad producto por producto y canal por canal, corrección de precios, gestión de TikTok Shop y Mercado Libre, inventario sincronizado.',
-    metrica: '1.87× → 3.22×',
-    metricaPie: 'ROI de campaña y costo por pedido 23% más bajo, en una semana y gastando 55% más.',
-    nota: null,
-    chart: { antes: 1.87, ahora: 3.22, mejora: 'up' as const },
   },
   {
     cliente: 'Panatta',
@@ -128,7 +118,7 @@ export function Casos() {
           {CASOS.map((c) => (
             <article
               key={c.cliente}
-              className="flex flex-col rounded-[12px] border border-borde bg-surface-1 p-[clamp(22px,3vw,32px)]"
+              className="flex flex-col rounded-[12px] border border-borde bg-surface-1 p-[clamp(22px,3vw,32px)] lg:last:odd:col-span-2"
             >
               <div className="mono-label">{c.sector}</div>
 
