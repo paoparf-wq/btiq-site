@@ -21,6 +21,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: 'monthly',
       priority: 1,
+      alternates: {
+        languages: {
+          es: SITE_URL,
+          en: `${SITE_URL}/en`,
+          'x-default': SITE_URL,
+        },
+      },
+    },
+    {
+      url: `${SITE_URL}/en`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+      alternates: {
+        languages: {
+          es: SITE_URL,
+          en: `${SITE_URL}/en`,
+          'x-default': SITE_URL,
+        },
+      },
     },
     {
       url: `${SITE_URL}/diagnostico`,

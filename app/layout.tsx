@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: 'btiq digital',
     locale: 'es_MX',
+    alternateLocale: ['en_US'],
     type: 'website',
   },
   twitter: {
@@ -29,7 +30,14 @@ export const metadata: Metadata = {
     description:
       'Performance, web y eventos para marcas medianas mexicanas. Hablas con los dueños.',
   },
-  alternates: { canonical: SITE_URL },
+  alternates: {
+    canonical: SITE_URL,
+    languages: {
+      es: SITE_URL,
+      en: `${SITE_URL}/en`,
+      'x-default': SITE_URL,
+    },
+  },
   robots: { index: true, follow: true },
   // Google Search Console. El token viene de la variable NEXT_PUBLIC_GSC_TOKEN
   // en Vercel (Settings → Environment Variables). Paola lo obtiene en

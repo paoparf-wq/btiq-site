@@ -80,6 +80,7 @@ Marcas medianas mexicanas y latinoamericanas que:
 ## Páginas principales
 
 - [Home](https://btiq.mx/) — propuesta, servicios, casos, alianzas, nosotros, FAQ
+- [English landing](https://btiq.mx/en) — resumen en inglés para prospectos US-Hispanic / LatAm angloparlantes; el sitio completo vive en español
 - [Cotizador](https://btiq.mx/cotizador) — quiz interactivo para estimar inversión y ahorro
 - [Diagnóstico](https://btiq.mx/diagnostico) — agenda una llamada de diagnóstico sin costo
 - [Blog](https://btiq.mx/blog) — guías sobre Tiendanube, pauta rentable, leads y marketplaces en México

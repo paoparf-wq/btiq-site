@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Logo } from './Logo';
 import { events } from '@/lib/analytics';
 import { tokens } from '@/lib/tokens';
+import { t, type Locale } from '@/lib/i18n';
 
 // Nav sticky del home, /servicios y /blog. Los links llevan "/" antes del
 // ancla para que funcionen también fuera del home. Bajo lg (1024px) se
@@ -12,18 +13,25 @@ import { tokens } from '@/lib/tokens';
 // fullscreen (#mnav). Cierra con Escape, al tocar un link o al re-clickear
 // la hamburguesa. Bloquea el scroll del body mientras está abierto (clase
 // mopen).
+//
+// Prop `locale` default 'es'. En /en se pasa 'en' y los labels + CTA se
+// traducen. El switcher ES/EN aparece al lado del CTA en desktop.
 
-const LINKS = [
-  { href: '/#servicios', label: 'Servicios' },
-  { href: '/#tiendanube', label: 'Tiendanube' },
-  { href: '/#proceso', label: 'Proceso' },
-  { href: '/#nosotros', label: 'Nosotros' },
-  { href: '/#faq', label: 'FAQ' },
-  { href: '/blog', label: 'Blog' },
+type NavLink = { href: string; key: string };
+
+const LINKS: NavLink[] = [
+  { href: '/#servicios', key: 'nav.servicios' },
+  { href: '/#tiendanube', key: 'nav.tiendanube' },
+  { href: '/#proceso', key: 'nav.proceso' },
+  { href: '/#nosotros', key: 'nav.nosotros' },
+  { href: '/#faq', key: 'nav.faq' },
+  { href: '/blog', key: 'nav.blog' },
 ];
 
-export function Nav() {
+export function Nav({ locale = 'es' }: { locale?: Locale }) {
   const [open, setOpen] = useState(false);
+  const otherLocale: Locale = locale === 'en' ? 'es' : 'en';
+  const otherLocaleHref = locale === 'en' ? '/' : '/en';
 
   useEffect(() => {
     if (open) document.body.classList.add('mopen');
@@ -54,12 +62,12 @@ export function Nav() {
         }}
       >
         <div className="mx-auto flex h-[66px] max-w-site items-center justify-between px-gut">
-          <Link href="/" aria-label="btiq digital — inicio">
+          <Link href={locale === 'en' ? '/en' : '/'} aria-label={t('nav.site_name', locale)}>
             <Logo />
           </Link>
 
           <nav
-            aria-label="Secciones"
+            aria-label={t('nav.sections', locale)}
             className="hidden gap-[26px] lg:flex"
           >
             {LINKS.map((l) => (
@@ -68,24 +76,33 @@ export function Nav() {
                 href={l.href}
                 className="font-display text-[14px] font-medium text-texto-2 transition-colors hover:text-texto-1"
               >
-                {l.label}
+                {t(l.key, locale)}
               </a>
             ))}
           </nav>
 
-          <a
-            href="/#contacto"
-            onClick={handleAgendaClick}
-            className="hidden items-center gap-2 rounded-[8px] bg-brand px-[22px] py-[13px] font-display text-[14px] font-semibold text-base transition-all ease-brand duration-[220ms] hover:-translate-y-0.5 hover:shadow-brand-hover lg:inline-flex"
-          >
-            Agenda una llamada <span aria-hidden="true">→</span>
-          </a>
+          <div className="hidden items-center gap-[14px] lg:flex">
+            <Link
+              href={otherLocaleHref}
+              aria-label={`${t('nav.switch_label', locale)}: ${otherLocale.toUpperCase()}`}
+              className="font-mono text-[11px] uppercase tracking-[0.08em] text-texto-3 transition-colors hover:text-texto-1"
+            >
+              {otherLocale.toUpperCase()}
+            </Link>
+            <a
+              href={locale === 'en' ? 'mailto:paola@btiq.mx' : '/#contacto'}
+              onClick={handleAgendaClick}
+              className="inline-flex items-center gap-2 rounded-[8px] bg-brand px-[22px] py-[13px] font-display text-[14px] font-semibold text-base transition-all ease-brand duration-[220ms] hover:-translate-y-0.5 hover:shadow-brand-hover"
+            >
+              {t('nav.cta', locale)} <span aria-hidden="true">→</span>
+            </a>
+          </div>
 
           {/* Hamburguesa — visible bajo lg */}
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
-            aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+            aria-label={open ? t('nav.menu_close', locale) : t('nav.menu_open', locale)}
             aria-expanded={open}
             aria-controls="mnav"
             className="burger flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-lg border border-borde bg-transparent p-0 lg:hidden"
@@ -130,7 +147,7 @@ export function Nav() {
                 letterSpacing: '-0.03em',
               }}
             >
-              {l.label}
+              {t(l.key, locale)}
               <i
                 aria-hidden="true"
                 className="font-mono text-[11px] not-italic uppercase tracking-[0.08em] text-texto-4"
@@ -139,17 +156,34 @@ export function Nav() {
               </i>
             </a>
           ))}
+          <Link
+            href={otherLocaleHref}
+            onClick={() => setOpen(false)}
+            className="flex items-baseline justify-between border-b border-borde py-[clamp(12px,2.2vh,20px)] font-display font-bold leading-none text-texto-2"
+            style={{
+              fontSize: 'clamp(1.5rem, 7vw, 2.25rem)',
+              letterSpacing: '-0.03em',
+            }}
+          >
+            {otherLocale.toUpperCase()}
+            <i
+              aria-hidden="true"
+              className="font-mono text-[11px] not-italic uppercase tracking-[0.08em] text-texto-4"
+            >
+              {t('nav.switch_label', locale)}
+            </i>
+          </Link>
         </div>
         <div className="flex-none space-y-3.5 pb-5">
           <a
-            href="/#contacto"
+            href={locale === 'en' ? 'mailto:paola@btiq.mx' : '/#contacto'}
             onClick={() => {
               setOpen(false);
               handleAgendaClick();
             }}
             className="flex w-full items-center justify-center gap-2 rounded-[8px] bg-brand px-[22px] py-[15px] font-display text-[15px] font-semibold text-base"
           >
-            Agenda una llamada <span aria-hidden="true">→</span>
+            {t('nav.cta', locale)} <span aria-hidden="true">→</span>
           </a>
           <div className="text-center mono-label">
             {tokens.contact.email} · {tokens.contact.whatsapp}
