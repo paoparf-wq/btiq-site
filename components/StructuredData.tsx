@@ -1,16 +1,26 @@
 import { tokens } from '@/lib/tokens';
 
-// Schema.org JSON-LD. Permite a Google armar el Knowledge Panel y rich
-// snippets con dirección, logo, redes y datos de contacto. Se inyecta en
-// el <body> del layout, server-rendered (no necesita ser cliente).
+// Schema.org JSON-LD. Permite a Google armar el Knowledge Panel + rich
+// snippets, y da a LLMs (ChatGPT, Perplexity, Claude) data estructurada
+// citable. Se inyecta en el <body> del layout, server-rendered.
+//
+// Estructura:
+// · ORGANIZATION_LD: ProfessionalService (subclase de LocalBusiness) con
+//   datos canónicos. Dobles @type para compatibilidad con crawlers que
+//   solo entienden Organization.
+// · WEBSITE_LD: WebSite con publisher → Organization.
+// · SERVICES_LD: 4 Service children del Organization, para que Google los
+//   liste en resultados de "agencias de performance marketing CDMX" etc.
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? 'https://btiq.mx';
 
+const ORG_ID = `${SITE_URL}/#organization`;
+
 const ORGANIZATION_LD = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
-  '@id': `${SITE_URL}/#organization`,
+  '@type': ['ProfessionalService', 'Organization'],
+  '@id': ORG_ID,
   name: 'btiq digital',
   alternateName: 'btiq',
   url: SITE_URL,
@@ -18,7 +28,9 @@ const ORGANIZATION_LD = {
   image: `${SITE_URL}/opengraph-image`,
   description:
     'Marketing digital boutique en CDMX. Performance, web y eventos para marcas medianas mexicanas. Partner oficial de Tiendanube.',
+  slogan: 'No somos tu agencia. Estamos en tu nómina.',
   foundingDate: '2024',
+  priceRange: '$$',
   founder: {
     '@type': 'Person',
     name: 'Paola Parra',
@@ -49,10 +61,15 @@ const ORGANIZATION_LD = {
     'Performance marketing',
     'E-commerce',
     'Tiendanube',
+    'Marketplaces',
+    'CRM & marketing automation',
     'Eventos corporativos',
     'Paid media',
-    'Marketing digital',
+    'SEO',
+    'Inteligencia de mercado',
+    'IA aplicada al marketing',
   ],
+  award: 'Tiendanube Partner oficial México',
 } as const;
 
 const WEBSITE_LD = {
@@ -62,7 +79,53 @@ const WEBSITE_LD = {
   url: SITE_URL,
   name: 'btiq digital',
   inLanguage: 'es-MX',
-  publisher: { '@id': `${SITE_URL}/#organization` },
+  publisher: { '@id': ORG_ID },
+} as const;
+
+const SERVICES_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      '@id': `${SITE_URL}/#service-atraccion`,
+      name: 'Atracción — Performance Marketing',
+      serviceType: 'Performance marketing',
+      provider: { '@id': ORG_ID },
+      description:
+        'Meta Ads, Google Ads, TikTok Ads, SEO, contenido orgánico y eventos para que la marca llegue a quien sí compra. ROAS promedio 4.8×.',
+      areaServed: ['Mexico', 'Colombia', 'Chile', 'US-Hispanic'],
+    },
+    {
+      '@type': 'Service',
+      '@id': `${SITE_URL}/#service-conversion`,
+      name: 'Conversión — Web & E-commerce',
+      serviceType: 'E-commerce development',
+      provider: { '@id': ORG_ID },
+      description:
+        'Desarrollo de sitios en Next.js y WordPress, tiendas Tiendanube (partners certificados), Mercado Libre, Amazon, TikTok Shop y optimización CRO con GA4 y Tag Manager.',
+      areaServed: ['Mexico', 'Colombia', 'Chile', 'US-Hispanic'],
+    },
+    {
+      '@type': 'Service',
+      '@id': `${SITE_URL}/#service-fidelizacion`,
+      name: 'Fidelización — CRM & Automatización',
+      serviceType: 'CRM & marketing automation',
+      provider: { '@id': ORG_ID },
+      description:
+        'HubSpot, workflows de email marketing, WhatsApp Business, chatbots y remarketing dinámico multi-canal para convertir clientes en compradores recurrentes.',
+      areaServed: ['Mexico', 'Colombia', 'Chile', 'US-Hispanic'],
+    },
+    {
+      '@type': 'Service',
+      '@id': `${SITE_URL}/#service-ia`,
+      name: 'Inteligencia + IA aplicada',
+      serviceType: 'Marketing intelligence',
+      provider: { '@id': ORG_ID },
+      description:
+        'Inteligencia de mercado cuali/cuanti, EventScore para evaluación de eventos, IA aplicada (automatizaciones, agentes, predictivo) y dashboards con data storytelling.',
+      areaServed: ['Mexico', 'Colombia', 'Chile', 'US-Hispanic'],
+    },
+  ],
 } as const;
 
 export function StructuredData() {
@@ -78,6 +141,12 @@ export function StructuredData() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(WEBSITE_LD),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(SERVICES_LD),
         }}
       />
     </>

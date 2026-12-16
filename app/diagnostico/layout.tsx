@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 
 // Metadata SEO para la landing de captura /diagnostico. Sí se indexa —
 // queremos tráfico orgánico y buenos previews cuando se comparta el link
@@ -35,5 +36,15 @@ export default function DiagnosticoLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <Breadcrumbs
+        items={[
+          { name: 'Inicio', url: SITE_URL },
+          { name: 'Diagnóstico', url: `${SITE_URL}/diagnostico` },
+        ]}
+      />
+      {children}
+    </>
+  );
 }

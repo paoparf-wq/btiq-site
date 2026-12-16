@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 
 // /cotizador — indexable, landing de campaña. Título/descripción con foco
 // en el ahorro para que aparezca bien en Ads y en previews.
@@ -34,5 +35,15 @@ export default function CotizadorLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <Breadcrumbs
+        items={[
+          { name: 'Inicio', url: SITE_URL },
+          { name: 'Cotizador', url: `${SITE_URL}/cotizador` },
+        ]}
+      />
+      {children}
+    </>
+  );
 }

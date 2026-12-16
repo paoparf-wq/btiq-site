@@ -6,6 +6,11 @@ import { events } from '@/lib/analytics';
 // FAQ nativo con <details>/<summary>. El primer ítem viene abierto por
 // default. Ícono "+" rota 45° cuando abierto y cambia a color brand.
 // Analytics: dispara faq_open cuando un ítem se abre.
+//
+// Las respuestas están redactadas AEO-first: la primera oración es la
+// respuesta directa (sin rodeo), el resto es contexto. Esto permite que
+// Google las use como featured snippet y que asistentes de voz las lean.
+// El FAQPage schema.org se inyecta al final del componente.
 
 const FAQ_ITEMS = [
   {
@@ -30,6 +35,19 @@ const FAQ_ITEMS = [
   },
 ];
 
+const FAQ_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ_ITEMS.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+
 export function Faq() {
   function handleToggle(i: number, isOpen: boolean) {
     if (isOpen) events.faqOpen(i);
@@ -37,6 +55,10 @@ export function Faq() {
 
   return (
     <section id="faq" className="border-t border-borde py-[clamp(72px,10vw,140px)]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
+      />
       <div className="mx-auto max-w-site px-gut">
         <SectionHead number="05" title="Lo que siempre nos preguntan." />
         <div className="border-t border-borde">
