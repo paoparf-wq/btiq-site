@@ -85,6 +85,12 @@ export const SERVICIOS: ServicioDetalle[] = [
       'Negocio mayorista o B2B que quiere abrir canal digital directo sin desarmar lo offline',
       'Operación que vende en 2-4 marketplaces sin saber cuál es realmente rentable',
     ],
+    casoDestacado: {
+      cliente: 'Continental Moto',
+      sector: 'Refacciones moto · vía distribuidor nacional',
+      metrica: '0 → 3 canales',
+      descripcion: 'De cero presencia digital a sitio propio, catálogo digital de 43 medidas y tres canales listos para vender, en menos de 90 días.',
+    },
     faqs: [
       {
         q: '¿En cuánto tiempo lanzamos una Tiendanube desde cero?',
