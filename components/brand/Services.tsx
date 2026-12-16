@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { SectionHead } from './SectionHead';
 import { FunnelFlow } from './FunnelFlow';
 
@@ -5,7 +6,8 @@ import { FunnelFlow } from './FunnelFlow';
 // Atracción → Conversión → Fidelización → Inteligencia + IA.
 // Cada card lleva code + métrica en la esquina, stage title en serif,
 // claim italic, y una lista de sub-servicios (nombre en Inter semibold +
-// descriptor). Grid 2×2 en lg.
+// descriptor). Grid 2×2 en lg. Cada card linkea a su página de detalle
+// en /servicios/[slug] (SEO: páginas rankean individualmente).
 
 type SubService = {
   name: string;
@@ -17,6 +19,7 @@ type Service = {
   stage: string;
   metric: string;
   claim: string;
+  slug: string;
   subServices: SubService[];
 };
 
@@ -26,6 +29,7 @@ const SERVICES: Service[] = [
     stage: 'Atracción',
     metric: '4.8× ROAS',
     claim: 'Que tu marca llegue a quien sí compra.',
+    slug: 'performance-marketing',
     subServices: [
       { name: 'Performance Marketing', detail: 'Meta, Google, TikTok Ads' },
       { name: 'Contenido & Redes', detail: 'orgánico, community, editorial' },
@@ -38,6 +42,7 @@ const SERVICES: Service[] = [
     stage: 'Conversión',
     metric: '+127% conv.',
     claim: 'Tu canal digital que sí vende.',
+    slug: 'ecommerce',
     subServices: [
       { name: 'Web', detail: 'Next.js, WordPress, landings' },
       { name: 'Tiendas en línea', detail: 'Tiendanube — Partners oficiales' },
@@ -50,6 +55,7 @@ const SERVICES: Service[] = [
     stage: 'Fidelización',
     metric: 'Multi-canal',
     claim: 'Convertir clientes en fans que recompran.',
+    slug: 'crm-automatizacion',
     subServices: [
       { name: 'CRM & Automatización', detail: 'HubSpot, workflows' },
       { name: 'Email marketing', detail: 'segmentación, journeys' },
@@ -62,6 +68,7 @@ const SERVICES: Service[] = [
     stage: 'Inteligencia + IA',
     metric: '6 metodologías',
     claim: 'Decidir con datos, no con corazonadas.',
+    slug: 'inteligencia-ia',
     subServices: [
       { name: 'Inteligencia de mercado', detail: 'cuali/cuanti, geo, neuro' },
       { name: 'EventScore', detail: 'evaluación de eventos' },
@@ -136,6 +143,14 @@ function ServiceCard({ service: s }: { service: Service }) {
           </li>
         ))}
       </ul>
+
+      {/* Link al detalle del servicio */}
+      <Link
+        href={`/servicios/${s.slug}`}
+        className="mt-6 inline-flex items-center gap-2 border-t border-borde pt-5 font-mono text-[11px] uppercase tracking-[0.08em] text-texto-3 transition-colors hover:text-brand"
+      >
+        Ver detalle de {s.stage.toLowerCase()} <span aria-hidden="true">→</span>
+      </Link>
     </article>
   );
 }

@@ -31,6 +31,14 @@ export const metadata: Metadata = {
   },
   alternates: { canonical: SITE_URL },
   robots: { index: true, follow: true },
+  // Google Search Console. El token viene de la variable NEXT_PUBLIC_GSC_TOKEN
+  // en Vercel (Settings → Environment Variables). Paola lo obtiene en
+  // search.google.com/search-console al agregar btiq.mx como propiedad y
+  // elegir el método "Etiqueta HTML". Sin el token, Next no inyecta el meta
+  // — no rompe nada, solo no se verifica la propiedad.
+  verification: {
+    google: process.env.NEXT_PUBLIC_GSC_TOKEN,
+  },
 };
 
 export const viewport: Viewport = {

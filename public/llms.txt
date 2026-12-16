@@ -82,3 +82,10 @@ Marcas medianas mexicanas y latinoamericanas que:
 - [Home](https://btiq.mx/) — propuesta, servicios, casos, alianzas, nosotros, FAQ
 - [Cotizador](https://btiq.mx/cotizador) — quiz interactivo para estimar inversión y ahorro
 - [Diagnóstico](https://btiq.mx/diagnostico) — agenda una llamada de diagnóstico sin costo
+
+## Páginas por servicio
+
+- [Performance marketing](https://btiq.mx/servicios/performance-marketing) — Meta Ads, Google Ads, TikTok Ads, SEO, contenido, eventos. ROAS promedio 4.8×.
+- [E-commerce y marketplaces](https://btiq.mx/servicios/ecommerce) — Tiendanube (partners oficiales), Mercado Libre, Amazon, TikTok Shop, CRO.
+- [CRM y automatización](https://btiq.mx/servicios/crm-automatizacion) — HubSpot, edrone, email, WhatsApp, remarketing multi-canal.
+- [Inteligencia e IA aplicada](https://btiq.mx/servicios/inteligencia-ia) — research cuali/cuanti, EventScore, IA aplicada, dashboards.
