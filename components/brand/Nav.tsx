@@ -6,17 +6,20 @@ import { Logo } from './Logo';
 import { events } from '@/lib/analytics';
 import { tokens } from '@/lib/tokens';
 
-// Nav sticky del home. Bajo lg (1024px) se ocultan links + CTA de nav y
-// aparece hamburguesa 40x40 que abre panel fullscreen (#mnav). Cierra con
-// Escape, al tocar un link o al re-clickear la hamburguesa. Bloquea el
-// scroll del body mientras está abierto (clase mopen).
+// Nav sticky del home, /servicios y /blog. Los links llevan "/" antes del
+// ancla para que funcionen también fuera del home. Bajo lg (1024px) se
+// ocultan links + CTA de nav y aparece hamburguesa 40x40 que abre panel
+// fullscreen (#mnav). Cierra con Escape, al tocar un link o al re-clickear
+// la hamburguesa. Bloquea el scroll del body mientras está abierto (clase
+// mopen).
 
 const LINKS = [
-  { href: '#servicios', label: 'Servicios' },
-  { href: '#tiendanube', label: 'Tiendanube' },
-  { href: '#proceso', label: 'Proceso' },
-  { href: '#nosotros', label: 'Nosotros' },
-  { href: '#faq', label: 'FAQ' },
+  { href: '/#servicios', label: 'Servicios' },
+  { href: '/#tiendanube', label: 'Tiendanube' },
+  { href: '/#proceso', label: 'Proceso' },
+  { href: '/#nosotros', label: 'Nosotros' },
+  { href: '/#faq', label: 'FAQ' },
+  { href: '/blog', label: 'Blog' },
 ];
 
 export function Nav() {
@@ -71,7 +74,7 @@ export function Nav() {
           </nav>
 
           <a
-            href="#contacto"
+            href="/#contacto"
             onClick={handleAgendaClick}
             className="hidden items-center gap-2 rounded-[8px] bg-brand px-[22px] py-[13px] font-display text-[14px] font-semibold text-base transition-all ease-brand duration-[220ms] hover:-translate-y-0.5 hover:shadow-brand-hover lg:inline-flex"
           >
@@ -139,7 +142,7 @@ export function Nav() {
         </div>
         <div className="flex-none space-y-3.5 pb-5">
           <a
-            href="#contacto"
+            href="/#contacto"
             onClick={() => {
               setOpen(false);
               handleAgendaClick();

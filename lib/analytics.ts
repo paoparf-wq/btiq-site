@@ -31,6 +31,7 @@ export const events = {
   agendaHeaderClick: () => trackEvent('agenda_click', { location: 'header' }),
   agendaHeroClick: () => trackEvent('agenda_click', { location: 'hero' }),
   agendaCasosClick: () => trackEvent('agenda_click', { location: 'casos' }),
+  agendaBlogClick: () => trackEvent('agenda_click', { location: 'blog' }),
   // Adicionales
   serviceSelect: (service: 'PERF' | 'WEB' | 'EVT' | 'IM') =>
     trackEvent('service_select', { service }),
