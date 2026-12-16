@@ -3,9 +3,10 @@ import { AnimatedMark } from './AnimatedMark';
 
 // Partnership Tiendanube + red extendida. Arriba: grid 2 cols con Tiendanube
 // como partner CERTIFICADO (logo oficial, placa). Abajo: sub-bloque "Nuestra
-// red" con edrone (wordmark tipográfico porque no hay asset público) y
-// Zipnova (SVG oficial descargado de su CDN). Cuando edrone mande su logo
-// oficial, sustituir el wordmark por <Image>.
+// red" con edrone y Zipnova (ambos SVG oficiales descargados de sus CDNs
+// públicos: edrone desde /brand/logo.svg en edrone.me, Zipnova desde su
+// wp-content). Los dos van sobre placa clara #f4f5f0 porque son logos
+// monocromáticos oscuros.
 
 const CAPABILITIES = [
   { title: 'Setup completo', detail: 'Tema · productos · pagos · envíos' },
@@ -104,24 +105,20 @@ export function Partner() {
           </p>
 
           <div className="mt-[clamp(28px,4vw,44px)] grid grid-cols-1 gap-[clamp(14px,2vw,22px)] md:grid-cols-2">
-            {/* edrone — placa clara + wordmark tipográfico */}
+            {/* edrone — placa clara + SVG oficial (bajado de edrone.me/brand/logo.svg) */}
             <article className="flex flex-col overflow-hidden rounded-[12px] border border-borde bg-surface-1">
               <div
                 className="grid place-items-center px-[clamp(20px,3vw,32px)]"
                 style={{ background: '#f4f5f0', minHeight: 140 }}
               >
-                <span
-                  className="font-serif"
-                  style={{
-                    fontSize: 'clamp(2.25rem, 4vw, 3rem)',
-                    fontWeight: 800,
-                    letterSpacing: '-0.035em',
-                    lineHeight: 1,
-                    color: '#0d0e0c',
-                  }}
-                >
-                  edrone
-                </span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/edrone.svg"
+                  alt="edrone"
+                  width={200}
+                  height={40}
+                  style={{ maxWidth: 200, height: 'auto' }}
+                />
               </div>
               <div className="flex flex-col p-[clamp(20px,2.6vw,28px)]">
                 <div className="mono-label">CRM & Marketing Automation</div>
