@@ -59,6 +59,28 @@ const DAYS = [
   'Día 51 → scale',
 ];
 
+// HowTo schema.org — marca los 4 pasos del proceso para que Google los
+// muestre como featured snippet y los LLMs puedan citar el flujo paso a
+// paso. totalTime en formato ISO 8601 duration (P90D = 90 días).
+const HOWTO_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'Cómo trabajamos en btiq: del diagnóstico al scale en 90 días',
+  description:
+    'Proceso de 4 pasos de btiq digital para llevar una marca mediana del diagnóstico al escalamiento continuo de performance en 90 días.',
+  totalTime: 'P90D',
+  step: STEPS.map((s, i) => ({
+    '@type': 'HowToStep',
+    position: i + 1,
+    name: s.title,
+    text: s.description,
+    itemListElement: s.deliverables.map((d) => ({
+      '@type': 'HowToDirection',
+      text: d,
+    })),
+  })),
+};
+
 export function Process() {
   const sectionRef = useRef<HTMLElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
@@ -94,6 +116,10 @@ export function Process() {
       ref={sectionRef}
       className="border-t border-borde py-[clamp(72px,10vw,140px)]"
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }}
+      />
       <div className="mx-auto max-w-site px-gut">
         <SectionHead
           number="03"

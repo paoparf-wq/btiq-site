@@ -19,7 +19,7 @@ const FAQ_ITEMS = [
   },
   {
     q: '¿Retainer o por proyecto?',
-    a: 'Performance y web de largo plazo van en retainer mensual; tiendas Tiendanube y eventos se cotizan como proyecto cerrado. Si no sabes qué te conviene, lo definimos en el diagnóstico.',
+    a: 'Ambos. Performance marketing y web de largo plazo van en retainer mensual; tiendas Tiendanube y eventos se cotizan como proyecto cerrado. Si no sabes qué te conviene, lo definimos en el diagnóstico sin costo.',
   },
   {
     q: '¿Quién ejecuta mi cuenta?',
@@ -31,7 +31,7 @@ const FAQ_ITEMS = [
   },
   {
     q: '¿Trabajan con startups?',
-    a: 'Con las que ya validaron producto y tienen presupuesto de medios para escalar. Si estás antes de eso, te decimos qué hacer primero — aunque no nos contrates.',
+    a: 'Sí, con startups que ya validaron producto y tienen presupuesto de medios para escalar. Si estás antes de eso, te decimos qué hacer primero — aunque no nos contrates.',
   },
 ];
 

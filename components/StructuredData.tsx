@@ -82,6 +82,25 @@ const WEBSITE_LD = {
   publisher: { '@id': ORG_ID },
 } as const;
 
+// WebPage del home con speakable: marca qué partes puede leer un asistente
+// de voz (Google Assistant, Siri). Los selectores apuntan al claim principal
+// del hero y al bloque de FAQ — lo que un usuario preguntaría en voz alta.
+const WEBPAGE_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${SITE_URL}/#webpage`,
+  url: SITE_URL,
+  name: 'btiq digital | Marketing digital boutique en CDMX',
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+  about: { '@id': ORG_ID },
+  primaryImageOfPage: `${SITE_URL}/opengraph-image`,
+  inLanguage: 'es-MX',
+  speakable: {
+    '@type': 'SpeakableSpecification',
+    cssSelector: ['#hero-claim', '#faq'],
+  },
+} as const;
+
 const SERVICES_LD = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -141,6 +160,12 @@ export function StructuredData() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(WEBSITE_LD),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(WEBPAGE_LD),
         }}
       />
       <script
